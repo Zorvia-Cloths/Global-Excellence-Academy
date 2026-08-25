@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Global Excellence Academy</title>
+    <link rel="icon" type="image/logo.jpg" href="logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpg" data-content-key="logo_url" height="50" width="50" alt="">
+                <div><h2>Global Excellence</h2><span>Academy</span></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="fees.html" class="nav-link">Fees</a></li>
+                    <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary" onclick="openModal('General Enquiry')">Enquire Now</button>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <span class="sub-heading">GET IN TOUCH</span>
+        <h1>Contact Us</h1>
+        <p>Have a question? We would love to hear from you. Send us a message or visit our campus.</p>
+    </div>
+
+    <section class="section-container">
+        <div class="grid-2 align-start">
+            <div>
+                <span class="sub-heading">REACH OUT</span>
+                <h2>Start Your Journey Today</h2>
+                <div class="contact-info-list">
+                    <div class="info-item"><div class="info-icon"><i class="fa-solid fa-location-dot"></i></div><div><h5>Address</h5><p style="font-size:13px;" data-content-key="contact_address">Global Excellence Academy, near Jama Masjid Rahmatul Lil Alameen and Kabadi Ground, Mominabad Karachi, 74200, Pakistan</p></div></div>
+                    <div class="info-item"><div class="info-icon"><i class="fa-solid fa-phone"></i></div><div><h5>Phone</h5><p style="font-size:13px;" data-content-key="contact_phone">+92 300 1234567</p></div></div>
+                    <div class="info-item"><div class="info-icon"><i class="fa-solid fa-envelope"></i></div><div><h5>Email</h5><p style="font-size:13px;" data-content-key="contact_email">globalexcellenceacademy3@gmail.com</p></div></div>
+                    <div class="info-item"><div class="info-icon"><i class="fa-solid fa-clock"></i></div><div><h5>Working Hours</h5><p style="font-size:13px;" data-content-key="contact_hours">Mon – Sat: 7:00 AM – 9:00 PM</p></div></div>
+                </div>
+                <img src="contact img 1.png" height="270px" width="480px" alt="" style="border-radius: 20px;">
+            </div>
+
+            <div class="white-card">
+                <form id="contactForm" onsubmit="handleFormSubmit(event, 'contact')">
+                    <div class="form-row">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="contact_name" placeholder="Your name" required></div>
+                        <div class="form-group"><label>Phone Number</label><input type="text" id="contact_phone" placeholder="03XX-XXXXXXX" required></div>
+                    </div>
+                    <div class="form-group"><label>Email Address</label><input type="email" id="contact_email" placeholder="you@example.com" required></div>
+                    <div class="form-group">
+                        <label>Interested Course</label>
+                        <select id="contact_course">
+                            <option value="General Query">Select a course</option>
+                            <option value="Matric Coaching">Matric Coaching</option>
+                            <option value="Intermediate Coaching">Intermediate Coaching</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Python Programming">Python Programming</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Message</label><textarea id="contact_message" rows="4" placeholder="Tell us about your goals..."></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                    <div id="contactStatus" class="status-msg"></div>
+                </form>
+            </div>
+        </div><br><br>
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8874.749736238477!2d66.98714337679323!3d24.926126692315005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb36b00703f2a71%3A0xb1eb57774a88aa9b!2sGlobal%20Excellence%20Academy!5e0!3m2!1sen!2s!4v1787081995640!5m2!1sen!2s" 
+        width="1160" height="450" style="border:0;
+        border-radius: 12px;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+
+   <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">
+                        <img src="logo.jpg" height="70" width="70" alt="">
+                        <div><h3>Global Excellence</h3><span>Academy</span></div>
+                    </div>
+                    <p class="footer-desc" data-content-key="footer_description">Empowering students with quality school coaching and modern computer courses.</p>
+                </div>
+                <div>
+                    <h4>PROGRAMS</h4>
+                    <ul>
+                        <li><a href="courses.html">School Coaching</a></li>
+                        <li><a href="courses.html">Computer Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>COMPANY</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fees.html">Fee Structure</a></li>
+                        <li><a href="why-us.html">Why Choose Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Admissions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2026 Global Excellence Academy. All rights reserved.</div>
+        </div>
+    </footer>
+    <!-- MODAL -->
+    <div id="enquiryModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Enquire Now</h3>
+            <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')">
+                <input type="hidden" id="modal_course_type">
+                <div class="form-group"><label>Full Name</label><input type="text" id="modal_name" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="text" id="modal_phone" required></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="modal_email" required></div>
+                <div class="form-group"><label>Message</label><textarea id="modal_message" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+                <div id="modalStatus" class="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

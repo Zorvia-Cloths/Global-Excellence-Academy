@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers | Global Excellence Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1657;
+    --navy-light:#13208a;
+    --red:#a51d1d;
+    --red-dark:#8a1717;
+    --cream:#f7f1e6;
+    --cream-card:#ffffff;
+    --orange:#d97a3f;
+    --text-dark:#1c2135;
+    --text-muted:#5c6178;
+    --border:#eae3d3;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--text-dark);
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Poppins',sans-serif;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+  }
+
+  .nav-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .brand-logo{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:13px;
+    border:2px solid var(--red);
+  }
+
+  .brand-text h1{
+    font-size:18px;
+    color:var(--navy);
+    font-weight:700;
+    line-height:1.1;
+  }
+  .brand-text span{
+    font-size:12px;
+    color:var(--text-muted);
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .nav-links li a{
+    padding:9px 18px;
+    border-radius:20px;
+    font-size:15px;
+    font-weight:500;
+    color:var(--text-dark);
+    transition:.2s;
+  }
+
+  .nav-links li a:hover{
+    background:#f3ede0;
+  }
+
+  .nav-links li a.active{
+    background:#efe6d3;
+    color:var(--navy);
+    font-weight:600;
+  }
+
+  .nav-links{display:flex;flex-wrap:wrap;}
+
+  .nav-right{display:flex;align-items:center;gap:14px;}
+
+  .btn-enquire{
+    background:var(--red);
+    color:#fff;
+    padding:11px 22px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14px;
+    white-space:nowrap;
+  }
+  .btn-enquire:hover{background:var(--red-dark);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-light) 100%);
+    color:#fff;
+    text-align:center;
+    padding:80px 24px 90px;
+  }
+
+  .eyebrow{
+    color:var(--orange);
+    font-weight:700;
+    letter-spacing:1.5px;
+    font-size:13px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+
+  .hero h2{
+    font-size:44px;
+    font-weight:800;
+    margin-bottom:18px;
+  }
+
+  .hero p{
+    max-width:600px;
+    margin:0 auto;
+    color:#cfd3ec;
+    font-size:16px;
+  }
+
+  /* ---------- PRINCIPAL SPOTLIGHT ---------- */
+  .principal-section{
+    padding:80px 24px 40px;
+  }
+
+  .section-head{
+    text-align:center;
+    margin-bottom:50px;
+  }
+
+  .section-head h3{
+    font-size:32px;
+    color:var(--navy);
+    font-weight:700;
+    margin-top:10px;
+  }
+
+  .principal-card{
+    max-width:820px;
+    margin:0 auto;
+    background:var(--cream-card);
+    border-radius:20px;
+    box-shadow:0 20px 45px rgba(11,22,87,0.10);
+    display:flex;
+    flex-wrap:wrap;
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+
+  .principal-photo{
+    flex:0 0 280px;
+    background:var(--navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+
+  .principal-photo img{
+    width:210px;height:210px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid var(--orange);
+  }
+
+  .principal-info{
+    flex:1;
+    min-width:280px;
+    padding:36px 34px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .principal-info .tag{
+    display:inline-block;
+    background:#fdeee0;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:20px;
+    margin-bottom:14px;
+    width:fit-content;
+  }
+
+  .principal-info h4{
+    font-size:26px;
+    color:var(--navy);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .principal-info .role{
+    color:var(--red);
+    font-weight:600;
+    font-size:15px;
+    margin-bottom:14px;
+  }
+
+  .principal-info p.bio{
+    color:var(--text-muted);
+    font-size:15px;
+    margin-bottom:16px;
+  }
+
+  .principal-info .quals{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .principal-info .quals span{
+    background:#f3ede0;
+    color:var(--navy);
+    font-size:12.5px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:8px;
+  }
+
+  /* ---------- TEACHERS GRID ---------- */
+  .teachers-section{
+    padding:40px 24px 90px;
+  }
+
+  .teachers-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:26px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .teacher-card{
+    background:var(--cream-card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    text-align:center;
+    padding:28px 20px 26px;
+    transition:.25s;
+  }
+
+  .teacher-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 30px rgba(11,22,87,0.10);
+    border-color:transparent;
+  }
+
+  .teacher-card img{
+    width:110px;height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto 16px;
+    border:4px solid #f3ede0;
+  }
+
+  .teacher-card h5{
+    font-size:17px;
+    color:var(--navy);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .teacher-card .subject{
+    color:var(--red);
+    font-size:13.5px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+
+  .teacher-card p.desc{
+    color:var(--text-muted);
+    font-size:13.5px;
+    margin-bottom:14px;
+  }
+
+  .teacher-card .exp{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:#fdeee0;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:20px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(120deg,#c23b3b,var(--red));
+    text-align:center;
+    padding:60px 24px;
+    color:#fff;
+  }
+
+  .cta h3{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+
+  .cta p{
+    color:#ffe2e2;
+    margin-bottom:26px;
+    font-size:15px;
+  }
+
+  .cta-buttons{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .cta-buttons a{
+    padding:13px 26px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14.5px;
+  }
+
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:#081049;}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent;}
+  .btn-outline:hover{background:#fff;color:var(--red);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);
+    color:#c8cce6;
+    padding:56px 24px 24px;
+  }
+
+  .footer-grid{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:30px;
+    padding-bottom:30px;
+  }
+
+  .footer-brand{
+    display:flex;
+    gap:12px;
+    margin-bottom:14px;
+  }
+
+  .footer-brand h4{color:#fff;font-size:17px;}
+  .footer-brand span{color:#9fa4c7;font-size:12px;}
+
+  .footer-grid p{font-size:13.5px;color:#a7abcc;}
+
+  .footer-grid h6{
+    color:#fff;
+    font-size:13px;
+    letter-spacing:1px;
+    margin-bottom:16px;
+    font-weight:700;
+  }
+
+  .footer-grid li{margin-bottom:10px;}
+  .footer-grid li a{font-size:13.5px;color:#a7abcc;}
+  .footer-grid li a:hover{color:#fff;}
+
+  .footer-bottom{
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+    font-size:13px;
+    color:#8a8fb5;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .teachers-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+
+  @media (max-width:560px){
+    .teachers-grid{grid-template-columns:1fr;}
+    .hero h2{font-size:32px;}
+    .principal-card{flex-direction:column;}
+    .principal-photo{width:100%;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+    <img src="logo.jpg" data-content-key="logo_url" height="50" width="50" alt="">
+      <div class="brand-text">
+        <h1>Global Excellence</h1>
+        <span>Academy</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li><a href="teachers.html" class="active">Teachers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="contact.html" class="btn-enquire">Enquire Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="eyebrow">OUR TEAM</div>
+  <h2>Meet Our Expert Teachers</h2>
+  <p>Learn from qualified, passionate educators dedicated to helping every student reach their full potential.</p>
+</section>
+
+<!-- ================= PRINCIPAL SPOTLIGHT ================= -->
+<section class="principal-section">
+  <div class="section-head">
+    <div class="eyebrow" style="color:var(--red);">LEADERSHIP</div>
+    <h3>Guided By Experience</h3>
+  </div>
+
+  <div class="principal-card" id="principal-card">
+    <div class="principal-photo">
+      <img src="sir amir.jpeg" alt="Principal photo">
+    </div>
+    <div class="principal-info">
+      <span class="tag">Principal &amp; Founder</span>
+      <h4>Sir Amir Murtaza</h4>
+      <div class="role"> Education &middot; 8+ Years Teaching Experience</div>
+      <p class="bio">With over 8 years in education, Sir Amir Murtaza founded Global Excellence Academy on a simple belief — every student deserves guidance, tools, and confidence to succeed. He personally oversees curriculum quality and student mentorship.</p>
+      <div class="quals">
+        <span>Mathematics</span>
+        <span>Educational Leadership</span>
+        <span>Curriculum Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHERS GRID ================= -->
+<section class="teachers-section">
+  <div class="section-head">
+    <div class="eyebrow">OUR FACULTY</div>
+    <h3>The Team Behind Your Success</h3>
+  </div>
+
+  <div class="teachers-grid" id="teachers-grid">
+
+    <div class="teacher-card">
+      <img src="sir ali.jpeg" alt="Sir Ali">
+      <h5>Sir Ali Husnain</h5>
+      <div class="subject">Microsoft Office</div>
+      <p class="desc">Specialist in MS Office, computer applications, and practical IT skills for Matric &amp; O/A Level students.</p>
+      <span class="exp">3+ Years</span>
+    </div>
+
+    <div class="teacher-card">
+      <img src="sir wasay.jpeg" alt="Bilal Ahmed">
+      <h5>Sir Mudabir Wasay</h5>
+      <div class="subject">Ai Artificial Intelligence</div>
+      <p class="desc">Specialist in Artificial Intelligence, AI tools, and modern technology, helping students build practical skills and understand the future of AI.</p>
+      <span class="exp">5+ Years</span>
+    </div>
+
+    <div class="teacher-card">
+      <img src="sir hamza.png" alt="Sana Malik">
+      <h5>Sir Hamza</h5>
+      <div class="subject">Software Engenier</div>
+      <p class="desc">Teaches Web Development and CIT, guiding students through hands-on programming projects.</p>
+      <span class="exp">2+ Years</span>
+    </div>
+
+    <div class="teacher-card">
+      <img src="mis malaika.jpeg" alt="Usman Raza">
+      <h5>Miss Malaika</h5>
+      <div class="subject">Science &amp; Biology</div>
+      <p class="desc">Passionate Science teacher focused on helping Nursery to Grade 7 students build strong concepts through simple, engaging, and effective learning.</p>
+      <span class="exp">2+ Years</span>
+    </div>
+
+    <div class="teacher-card">
+      <img src="https://ui-avatars.com/api/?name=Hina+Siddiqui&background=0b1657&color=fff&size=200" alt="Hina Siddiqui">
+      <h5>Hina Siddiqui</h5>
+      <div class="subject">Graphic Design &amp; UI/UX</div>
+      <p class="desc">Trains students in modern design tools and practical UI/UX project work.</p>
+      <span class="exp">4+ Years</span>
+    </div>
+
+    <div class="teacher-card">
+      <img src="https://ui-avatars.com/api/?name=Kamran+Sheikh&background=0b1657&color=fff&size=200" alt="Kamran Sheikh">
+      <h5>Kamran Sheikh</h5>
+      <div class="subject">FSc / ICS Coaching</div>
+      <p class="desc">Focused 1st &amp; 2nd year coaching for FSc, FA, and ICom students.</p>
+      <span class="exp">9+ Years</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <h3>Want To Learn From Our Teachers?</h3>
+  <p>Book a free consultation and find the right course, taught by the right teacher, for you.</p>
+  <div class="cta-buttons">
+    <a href="contact.html" class="btn-navy">Book Free Demo</a>
+    <a href="courses.html" class="btn-outline">Browse Courses</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src="logo.jpg" height="70" width="70" alt="">
+        <div>
+          <h4>Global Excellence</h4>
+          <span>Academy</span>
+        </div>
+      </div>
+      <p data-content-key="footer_description">Empowering students with quality school coaching and modern computer courses.</p>
+    </div>
+    <div>
+      <h6>PROGRAMS</h6>
+      <ul>
+        <li><a href="#">School Coaching</a></li>
+        <li><a href="#">Computer Courses</a></li>
+      </ul>
+    </div>
+    <div>
+      <h6>COMPANY</h6>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="fees.html">Fee Structure</a></li>
+        <li><a href="#">Why Choose Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h6>SUPPORT</h6>
+      <ul>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Admissions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Global Excellence Academy. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

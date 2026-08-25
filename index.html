@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Global Excellence Academy</title>
+    <link rel="icon" type="image/logo.jpg" href="logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+               <img src="logo.jpg" data-content-key="logo_url" height="50" width="50" alt="">
+                <div>
+                    <h2>Global Excellence</h2>
+                    <span>Academy</span>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="fees.html" class="nav-link">Fees</a></li>
+                    <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+            </nav>
+            <button class="btn btn-primary" onclick="openModal('General Enquiry')">Enquire Now</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-img-placeholder"></div>
+        <div class="hero-content">
+            <span class="badge"><i class="fa-solid fa-user-check"></i> <span data-content-key="home_hero_badge">Trusted by 100+ Students</span></span>
+            <h1 data-content-key="home_hero_title">Shape Your Future With Quality Education</h1>
+            <p data-content-key="home_hero_subtitle">Global Excellence Academy provides expert school coaching and modern computer courses that prepare students for success in academics and technology careers.</p>
+            <div class="hero-btns">
+                <a href="courses.html" class="btn btn-primary">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+                <button class="btn btn-white" onclick="openModal('Free Consultation')">Free Consultation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-item"><h3 data-content-key="stat1_number">3+</h3><p data-content-key="stat1_label">Years of Experience</p></div>
+        <div class="stat-item"><h3 data-content-key="stat2_number">100+</h3><p data-content-key="stat2_label">Students Trained</p></div>
+        <div class="stat-item"><h3 data-content-key="stat3_number">5+</h3><p data-content-key="stat3_label">Expert Teacher</p></div>
+        <div class="stat-item"><h3 data-content-key="stat4_number">98%</h3><p data-content-key="stat4_label">Success Rate</p></div>
+    </div>
+
+    <!-- PROGRAMS SECTION -->
+    <section class="section-container">
+        <div class="text-center">
+            <span class="sub-heading">OUR PROGRAMS</span>
+            <h2>Education That Builds Careers</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 10px auto 40px auto;">From school coaching to advanced computer courses, we offer programs designed for every stage of learning.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="program-card">
+               <img src="card s 1.jpg" height="450px" width="600px" alt="">
+                <div class="card-body">
+                    <div class="icon-box"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>School Coaching</h3>
+                    <p style="font-size:14px; color:var(--text-muted);">Comprehensive coaching for Matric, Intermediate, O/A Levels, and board exam preparation in Mathematics, Science, English, and more.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Mont To Matirc School</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Matric Coaching</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 1st & 2nd Year Coching</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Mont to Matric Coching</li>
+                        <li><i class="fa-solid fa-circle-check"></i> English Language</li>
+                    </ul>
+                    <a href="courses.html" class="btn btn-light-btn">Get Details <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="img 1.jpg" height="450px" width="600px" alt="">
+                <div class="card-body">
+                    <div class="icon-box"><i class="fa-solid fa-desktop"></i></div>
+                    <h3>Computer Courses</h3>
+                    <p style="font-size:14px; color:var(--text-muted);">Hands-on training in programming, web development, graphic design, office automation, and IT certifications.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Web Development (HTML/CSS/JS)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> CIT (Computer Information Technology)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Graphic Design & UI/UX</li>
+                        <li><i class="fa-solid fa-circle-check"></i> MS Office & Data Entry</li>
+                        <li><i class="fa-solid fa-circle-check"></i> DIT</li>
+                    </ul>
+                    <a href="courses.html" class="btn btn-light-btn">Get Details <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="bg-navy text-white" style="padding: 60px 0;">
+        <div class="section-container">
+            <div class="text-center" style="margin-bottom: 40px;">
+                <span class="sub-heading">WHY CHOOSE US</span>
+                <h2>What Makes Us Different</h2>
+            </div>
+            <div class="grid-4">
+                <div class="navy-card">
+                    <div class="navy-icon"><i class="fa-solid fa-users"></i></div>
+                    <h4>Expert Teachers</h4>
+                    <p>Learn from qualified instructors with years of teaching experience.</p>
+                </div>
+                <div class="navy-card">
+                    <div class="navy-icon"><i class="fa-solid fa-award"></i></div>
+                    <h4>Certified Courses</h4>
+                    <p>Industry recognized certificates upon course completion.</p>
+                </div>
+                <div class="navy-card">
+                    <div class="navy-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h4>Small Batches</h4>
+                    <p>Personalized attention with limited students per batch.</p>
+                </div>
+                <div class="navy-card">
+                    <div class="navy-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h4>Modern Labs</h4>
+                    <p>Practical training in modern equipped computer labs.</p>
+                </div>
+            </div>
+            <div class="text-center mt-30">
+                <a href="why-us.html" class="btn btn-white">Discover More Benefits</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+        <h2>Ready to Start Your Learning Journey?</h2>
+        <p>Join thousands of successful students. Get a free consultation and find the right course for you.</p>
+        <div class="cta-btns">
+            <button class="btn btn-white-solid" onclick="openModal('Book Free Demo')">Book Free Demo</button>
+            <a href="courses.html" class="btn btn-outline-white">Browse Courses</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">
+                        <img src="logo.jpg" height="70" width="70" alt="">
+                        <div><h3>Global Excellence</h3><span>Academy</span></div>
+                    </div>
+                    <p class="footer-desc" data-content-key="footer_description">Empowering students with quality school coaching and modern computer courses.</p>
+                </div>
+                <div>
+                    <h4>PROGRAMS</h4>
+                    <ul>
+                        <li><a href="courses.html">School Coaching</a></li>
+                        <li><a href="courses.html">Computer Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>COMPANY</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fees.html">Fee Structure</a></li>
+                        <li><a href="why-us.html">Why Choose Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Admissions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2026 Global Excellence Academy. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="enquiryModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Enquire Now</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:15px;">Send us your details and we will respond within 24 hours.</p>
+            <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')">
+                <input type="hidden" id="modal_course_type">
+                <div class="form-group"><label>Full Name</label><input type="text" id="modal_name" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="text" id="modal_phone" required></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="modal_email" required></div>
+                <div class="form-group"><label>Message</label><textarea id="modal_message" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+                <div id="modalStatus" class="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

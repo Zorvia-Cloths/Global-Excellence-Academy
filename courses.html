@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Global Excellence Academy</title>
+    <link rel="icon" type="image/logo.jpg" href="logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpg" data-content-key="logo_url" height="50" width="50" alt="">
+                <div><h2>Global Excellence</h2><span>Academy</span></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                    <li><a href="fees.html" class="nav-link">Fees</a></li>
+                    <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary" onclick="openModal('General Enquiry')">Enquire Now</button>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <span class="sub-heading">WHAT WE OFFER</span>
+        <h1>Courses Designed for Success</h1>
+        <p>Choose from school coaching programs and professional computer courses that match your goals.</p>
+    </div>
+
+    <section class="section-container">
+        <!-- TAB CONTROLS -->
+        <div class="tab-controls">
+            <button class="tab-btn active" id="tab-school-btn" onclick="switchTab('school')"><i class="fa-solid fa-book"></i> School Coaching</button>
+            <button class="tab-btn" id="tab-computer-btn" onclick="switchTab('computer')"><i class="fa-solid fa-desktop"></i> Computer Courses</button>
+        </div>
+
+        <!-- SCHOOL COACHING TAB -->
+        <div id="tab-school" class="tab-content active">
+            <div class="grid-2 align-start">
+                <img src="card s 1.jpg" width="573px" height="510px" alt="" style="border-radius: 15px;">
+                <div class="courses-grid" id="school-courses-grid">
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                        <h3>Mont To Matirc <br> School</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Improve spoken English, grammar, and writing skills.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 2-3 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('English Language')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                        <h3>Matric Coaching</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Complete preparation for Matric board exams in Science and Commerce.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 6-8 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('Matric Coaching')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                        <h3>1st & 2nd Year <br> Coching</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Focused coaching for FSc, FA, ICS, and ICom students.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 12 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('Intermediate Coaching')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                        <h3>Mont to Matric <br> Coching</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Specialized preparation for Cambridge O/A Level exams.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 12 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('O/A Level Preparation')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                        <h3>English Language</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Improve spoken English, grammar, and writing skills.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 2-3 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('English Language')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPUTER COURSES TAB -->
+        <div id="tab-computer" class="tab-content">
+            <div class="grid-2 align-start">
+                <img src="img 2.jpg" width="573px" height="510px" alt="" style="border-radius: 15px;">
+                <div class="courses-grid" id="computer-courses-grid">
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                        <h3>Web Development</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Learn HTML, CSS, JavaScript & React to build websites.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 4 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('Web Development')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                        <h3>CIT</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Master Python core, logic building, and automation.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 3 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('Python Programming')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.6</div>
+                        <h3>Graphic Design</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Photoshop, Illustrator, logo design & UI design.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 3 Months</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('Graphic Design')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                        <h3>MS Office & Data Entry</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Word, Excel, PowerPoint & professional typing.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 1 Month</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('MS Office')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                        <h3>DIT</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">Word, Excel, PowerPoint & professional typing.</p>
+                        <div class="course-meta"><span><i class="fa-regular fa-clock"></i> 1 Month</span></div>
+                        <button class="btn btn-light-btn" onclick="openModal('MS Office')">Enquire Now <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">
+                        <img src="logo.jpg" height="70" width="70" alt="">
+                        <div><h3>Global Excellence</h3><span>Academy</span></div>
+                    </div>
+                    <p class="footer-desc" data-content-key="footer_description">Empowering students with quality school coaching and modern computer courses.</p>
+                </div>
+                <div>
+                    <h4>PROGRAMS</h4>
+                    <ul>
+                        <li><a href="courses.html">School Coaching</a></li>
+                        <li><a href="courses.html">Computer Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>COMPANY</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fees.html">Fee Structure</a></li>
+                        <li><a href="why-us.html">Why Choose Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Admissions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2026 Global Excellence Academy. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="enquiryModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Enquire Now</h3>
+            <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')">
+                <input type="hidden" id="modal_course_type">
+                <div class="form-group"><label>Full Name</label><input type="text" id="modal_name" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="text" id="modal_phone" required></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="modal_email" required></div>
+                <div class="form-group"><label>Message</label><textarea id="modal_message" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+                <div id="modalStatus" class="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

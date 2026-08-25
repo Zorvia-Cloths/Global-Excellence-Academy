@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Structure - Global Excellence Academy</title>
+    <link rel="icon" type="image/logo.jpg" href="logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpg" data-content-key="logo_url" height="50" width="50" alt="">
+                <div><h2>Global Excellence</h2><span>Academy</span></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="fees.html" class="nav-link active">Fees</a></li>
+                    <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary" onclick="openModal('General Enquiry')">Enquire Now</button>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <span class="sub-heading">FEE STRUCTURE</span>
+        <h1>Transparent & Affordable Fees</h1>
+        <p>No hidden charges. Check our updated admission and monthly fees below for every program.</p>
+    </div>
+
+    <section class="section-container">
+
+        <!-- TAB CONTROLS -->
+        <div class="tab-controls">
+            <button class="tab-btn active" id="fee-tab-school-btn" onclick="switchFeeTab('school')"><i class="fa-solid fa-book"></i> School Coaching</button>
+            <button class="tab-btn" id="fee-tab-computer-btn" onclick="switchFeeTab('computer')"><i class="fa-solid fa-desktop"></i> Computer Courses</button>
+        </div>
+
+        <!-- SCHOOL COACHING FEES -->
+        <div id="fee-tab-school" class="tab-content active">
+            <div class="fee-table-wrap">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Duration</th>
+                            <th>Admission Fee</th>
+                            <th>Monthly Fee</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="fee-body-school">
+                        <tr><td colspan="5" class="fee-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading fee structure...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- COMPUTER COURSES FEES -->
+        <div id="fee-tab-computer" class="tab-content" style="display:none;">
+            <div class="fee-table-wrap">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Duration</th>
+                            <th>Admission Fee</th>
+                            <th>Monthly Fee</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="fee-body-computer">
+                        <tr><td colspan="5" class="fee-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading fee structure...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="fee-note">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Fees are subject to change. For scholarships, sibling discounts, or installment plans, click "Enquire Now" and our team will get back to you within 24 hours.</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">
+                        <img src="logo.jpg" height="70" width="70" alt="">
+                        <div><h3>Global Excellence</h3><span>Academy</span></div>
+                    </div>
+                    <p class="footer-desc" data-content-key="footer_description">Empowering students with quality school coaching and modern computer courses.</p>
+                </div>
+                <div>
+                    <h4>PROGRAMS</h4>
+                    <ul>
+                        <li><a href="courses.html">School Coaching</a></li>
+                        <li><a href="courses.html">Computer Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>COMPANY</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fees.html">Fee Structure</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Admissions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2026 Global Excellence Academy. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="enquiryModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Enquire Now</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:15px;">Send us your details and we will respond within 24 hours.</p>
+            <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')">
+                <input type="hidden" id="modal_course_type">
+                <div class="form-group"><label>Full Name</label><input type="text" id="modal_name" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="text" id="modal_phone" required></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="modal_email" required></div>
+                <div class="form-group"><label>Message</label><textarea id="modal_message" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+                <div id="modalStatus" class="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

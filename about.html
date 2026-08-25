@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Global Excellence Academy</title>
+    <link rel="icon" type="image/logo.jpg" href="logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpg" data-content-key="logo_url" height="50" width="50" alt="">
+                <div><h2>Global Excellence</h2><span>Academy</span></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link active">About</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="fees.html" class="nav-link">Fees</a></li>
+                    <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary" onclick="openModal('General Enquiry')">Enquire Now</button>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <span class="sub-heading">ABOUT OUR INSTITUTE</span>
+        <h1 data-content-key="about_hero_title">Building Bright Futures Since 2023</h1>
+        <p data-content-key="about_hero_subtitle">We believe every student has the potential to succeed. Our goal is to provide guidance, tools, and confidence.</p>
+    </div>
+
+    <section class="section-container">
+        <div class="grid-2 align-center">
+            <img src="about image.jpg" width="500px" height="400px" alt="" style="border-radius: 20px;">
+            <div>
+                <span class="sub-heading">OUR STORY</span>
+                <h2 data-content-key="about_story_title">A Legacy of Learning Excellence</h2>
+                <p style="margin: 15px 0; color:var(--text-muted);" data-content-key="about_story_text">Global Excellence Academy started with a simple idea: make quality education accessible to every student. Over the years, we have grown into a trusted institute for school coaching and computer training.</p>
+                <div class="grid-2 mt-30">
+                    <div style="background:var(--white); padding:15px; border-radius:10px;"><h3 data-content-key="about_stat1_number">3+</h3><p style="font-size:12px;">Years of Excellence</p></div>
+                    <div style="background:var(--white); padding:15px; border-radius:10px;"><h3 data-content-key="about_stat2_number">5+</h3><p style="font-size:12px;">Expert Teachers</p></div>
+                    <div style="background:var(--white); padding:15px; border-radius:10px;"><h3 data-content-key="about_stat3_number">100+</h3><p style="font-size:12px;">Students Trained</p></div>
+                    <div style="background:var(--white); padding:15px; border-radius:10px;"><h3 data-content-key="about_stat4_number">15+</h3><p style="font-size:12px;">Industry Partners</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2 mt-50">
+            <div class="white-card">
+                <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+                <h3>Our Mission</h3>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:10px;" data-content-key="about_mission_text">To deliver affordable, high-quality education that empowers students to achieve academic success and practical skills.</p>
+            </div>
+            <div class="white-card">
+                <div class="icon-box"><i class="fa-solid fa-eye"></i></div>
+                <h3>Our Vision</h3>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:10px;" data-content-key="about_vision_text">To become the most trusted education institute in Pakistan, known for producing confident and career-ready individuals.</p>
+            </div>
+        </div>
+    </section>
+
+   <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">
+                        <img src="logo.jpg" height="70" width="70" alt="">
+                        <div><h3>Global Excellence</h3><span>Academy</span></div>
+                    </div>
+                    <p class="footer-desc" data-content-key="footer_description">Empowering students with quality school coaching and modern computer courses.</p>
+                </div>
+                <div>
+                    <h4>PROGRAMS</h4>
+                    <ul>
+                        <li><a href="courses.html">School Coaching</a></li>
+                        <li><a href="courses.html">Computer Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>COMPANY</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fees.html">Fee Structure</a></li>
+                        <li><a href="why-us.html">Why Choose Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Admissions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2026 Global Excellence Academy. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="enquiryModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Enquire Now</h3>
+            <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')">
+                <input type="hidden" id="modal_course_type">
+                <div class="form-group"><label>Full Name</label><input type="text" id="modal_name" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="text" id="modal_phone" required></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="modal_email" required></div>
+                <div class="form-group"><label>Message</label><textarea id="modal_message" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+                <div id="modalStatus" class="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
